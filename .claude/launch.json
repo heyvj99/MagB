@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Next.js Dev",
+      "runtimeExecutable": "/Users/vijayalaxmiwankhede/Documents/Prototypes/portfolio/node_modules/.bin/next",
+      "runtimeArgs": ["dev", "/Users/vijayalaxmiwankhede/Documents/Prototypes/portfolio"],
+      "port": 3000,
+      "autoPort": true
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+/* ============================================================
+   MagB Design System — Tokens
+   Magnificent Balance. Mastery without arrogance.
+   Single source of truth for all CSS custom properties.
+
+   Sections:
+     1.  Color System
+     2.  Typography
+     3.  Spacing
+     4.  Border Radius
+     5.  Elevation & Shadows
+     6.  Motion
+     7.  Layout
+   ============================================================ */
+
+
+/* ── 1. Color System ────────────────────────────────────────── */
+
+:root {
+  /* Base Palette — three primaries */
+  --color-ink:    #1D1D1B;        /* Primary text, headings, strong UI       */
+  --color-paper:  #FFFFFB;        /* Page background, card surfaces           */
+  --color-signal: #3778FF;        /* Accent, CTAs, highlights                 */
+
+  /* Ink Transparency Variants */
+  --color-ink-60: #1D1D1B99;      /* Secondary text, captions, meta (60%)    */
+  --color-ink-20: #1D1D1B33;      /* Dividers, borders, placeholders (20%)   */
+
+  /* Signal Variants */
+  --color-signal-10: #3778FF1A;   /* Subtle accent backgrounds, tag fills     */
+
+  /* Surface Variants */
+  --color-paper-dark: #F5F5EF;    /* Alternate sections, card depth           */
+}
+
+
+/* ── 2. Typography ──────────────────────────────────────────── */
+
+:root {
+  /* Font Families */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:    'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+  /* Type Scale — Major Third (×1.250) based on 16px */
+
+  /* Display & Headings */
+  --text-display: 5.96rem;        /* ~95px  Hero headlines, single-word impact */
+  --text-h1:      3.815rem;       /* ~61px  Page-level titles                  */
+  --text-h2:      3.052rem;       /* ~49px  Section headings                   */
+  --text-h3:      2.441rem;       /* ~39px  Sub-section headings               */
+  --text-h4:      1.953rem;       /* ~31px  Card titles, callouts              */
+  --text-h5:      1.563rem;       /* ~25px  Labels with hierarchy              */
+
+  /* Body */
+  --text-large:   1.25rem;        /* 20px   Lead paragraphs, intro copy        */
+  --text-body:    1rem;           /* 16px   Body text default                  */
+  --text-small:   0.875rem;       /* 14px   Captions, meta, supporting labels  */
+  --text-xs:      0.75rem;        /* 12px   Tags, timestamps, legal            */
+
+  /* Monospace */
+  --text-mono:    0.875rem;       /* 14px   Code, data labels, project IDs     */
+  --text-mono-lg: 1rem;           /* 16px   Numbered callouts, stat figures    */
+
+  /* Font Weights */
+  --weight-light:     300;
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+
+  /* Line Heights */
+  --lh-display:  1.0;
+  --lh-h1:       1.05;
+  --lh-h2:       1.1;
+  --lh-h3:       1.15;
+  --lh-h4:       1.2;
+  --lh-h5:       1.3;
+  --lh-large:    1.65;
+  --lh-body:     1.7;
+  --lh-small:    1.6;
+  --lh-xs:       1.5;
+  --lh-mono:     1.6;
+  --lh-mono-lg:  1.5;
+
+  /* Letter Spacing */
+  --ls-display: -0.03em;
+  --ls-h1:      -0.025em;
+  --ls-h2:      -0.02em;
+  --ls-h3:      -0.015em;
+  --ls-h4:      -0.01em;
+  --ls-h5:       0em;
+  --ls-normal:   0em;
+  --ls-small:    0.01em;
+  --ls-xs:       0.04em;
+  --ls-mono:     0em;
+  --ls-mono-lg: -0.01em;
+}
+
+
+/* ── 3. Spacing (8px base, geometric) ──────────────────────── */
+
+:root {
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --space-9:   96px;
+  --space-10:  128px;
+  --space-11:  192px;
+  --space-12:  256px;
+}
+
+
+/* ── 4. Border Radius ───────────────────────────────────────── */
+
+:root {
+  --radius-sm:   6px;       /* Tags, chips, inline badges              */
+  --radius-md:   12px;      /* Input fields, small UI components       */
+  --radius-lg:   20px;      /* Cards, panels, modals                   */
+  --radius-xl:   32px;      /* Featured cards, large containers        */
+  --radius-2xl:  48px;      /* Pill shapes, hero callout boxes         */
+  --radius-full: 9999px;    /* Buttons (pill), avatar circles          */
+}
+
+
+/* ── 5. Elevation & Shadows ─────────────────────────────────── */
+
+:root {
+  --shadow-0:  none;
+  --shadow-sm: 0 2px 8px rgba(29, 29, 27, 0.06);
+  --shadow-md: 0 4px 24px rgba(29, 29, 27, 0.08);
+  --shadow-lg: 0 12px 48px rgba(29, 29, 27, 0.12);
+}
+
+
+/* ── 6. Motion ──────────────────────────────────────────────── */
+
+:root {
+  /* Easing Curves */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);        /* Primary — confident deceleration   */
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);        /* Entry — elements arriving          */
+  --ease-in:     cubic-bezier(0.55, 0, 1, 0.45);        /* Exit — elements leaving            */
+  --ease-snap:   cubic-bezier(0.25, 0.46, 0.45, 0.94);  /* Micro — fast UI responses          */
+
+  /* Duration Scale */
+  --dur-instant:   80ms;    /* Press feedback, icon swap               */
+  --dur-fast:      150ms;   /* Hover color transitions, focus rings    */
+  --dur-normal:    250ms;   /* Button states, card hovers, nav links   */
+  --dur-medium:    350ms;   /* Panel slides, accordion open/close      */
+  --dur-slow:      500ms;   /* Page section reveals, modal entry       */
+  --dur-cinematic: 700ms;   /* Hero entrance, full-page transitions    */
+}
+
+
+/* ── 7. Layout ──────────────────────────────────────────────── */
+
+:root {
+  --max-width:      1280px;
+  --gutter-desktop: 32px;
+  --gutter-mobile:  16px;
+  --margin-desktop: 80px;
+  --margin-mobile:  24px;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
