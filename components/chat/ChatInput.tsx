@@ -5,7 +5,6 @@ import {
   PromptInput,
   PromptInputTextarea,
   PromptInputActions,
-  PromptInputAction,
 } from '@/components/ui/prompt-input'
 import { Button } from '@/components/ui/button'
 import { ArrowUp } from 'lucide-react'
@@ -48,22 +47,23 @@ export function ChatInput({
         // Shift+Enter adds a newline; plain Enter submits (handled by PromptInputTextarea)
       />
 
+      {/* PromptInputActions is a plain flex row — Button goes directly here.
+          We cannot wrap Button in PromptInputAction (TooltipTrigger) because
+          TooltipTrigger renders a <button> and Button also renders a <button>,
+          which creates invalid nested buttons in HTML. */}
       <PromptInputActions className="justify-end pb-1 pr-1">
-        {/* Send button — tooltip shows on hover */}
-        <PromptInputAction tooltip="Send message" side="top">
-          <Button
-            variant="magb-primary"
-            size="pill-sm"
-            type="button"
-            disabled={isLoading || !value.trim()}
-            onClick={handleSubmit}
-            aria-label="Send message"
-            className="gap-1.5"
-          >
-            Send
-            <ArrowUp className="size-3.5" />
-          </Button>
-        </PromptInputAction>
+        <Button
+          variant="magb-primary"
+          size="pill-sm"
+          type="button"
+          disabled={isLoading || !value.trim()}
+          onClick={handleSubmit}
+          aria-label="Send message"
+          className="gap-1.5"
+        >
+          Send
+          <ArrowUp className="size-3.5" />
+        </Button>
       </PromptInputActions>
     </PromptInput>
   )
