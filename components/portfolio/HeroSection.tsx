@@ -27,10 +27,10 @@ export function HeroSection() {
 
           <h1 className="ds-display text-paper m-0" style={{ marginBottom: 'var(--space-24)' }}>
             <span className="block ds-hero-fade-up" style={{ animationDelay: '400ms' }}>
-              The details are
+              Designing at the
             </span>
             <span className="block ds-hero-fade-up" style={{ animationDelay: '460ms' }}>
-              the design.
+              speed of thought.
             </span>
           </h1>
 
@@ -38,15 +38,16 @@ export function HeroSection() {
             className="ds-lead text-paper/75 m-0 ds-hero-fade-up"
             style={{ animationDelay: '520ms', marginBottom: 'var(--space-24)', maxWidth: '560px' }}
           >
-            I design and build interfaces for AI-native products, design systems, and
-            data-heavy enterprise tools — from first token to production code.
+            I <em>design</em> and <em>build</em> interfaces for AI-native products and
+            enterprise tools, leaning heavily into AI-first prototyping to bring product
+            vision to life.
           </p>
 
           <div
             className="ds-mono font-light text-paper/60 text-[13px] tracking-[0.04em] ds-hero-fade-up"
             style={{ animationDelay: '600ms' }}
           >
-            MS HCI · ex-Microsoft
+            4+ yrs experience | MS HCI
           </div>
         </div>
       </div>
