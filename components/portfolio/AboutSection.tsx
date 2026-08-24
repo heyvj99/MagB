@@ -1,9 +1,7 @@
-import { ChatWindow } from '@/components/chat/ChatWindow'
 import { WorkChip } from '@/components/ui/work-chip'
+import { CoordinateTick } from '@/components/ui/coordinate-tick'
+import { Reveal } from '@/components/ui/reveal'
 
-// ── Section data ───────────────────────────────────────────────────────────────
-
-// Company chips — add more entries or set variant: 'active' for current employer
 const COMPANIES = [
   { name: 'Moraa, Inc.' },
   { name: 'Flexify.AI' },
@@ -11,82 +9,65 @@ const COMPANIES = [
   { name: 'Microsoft' },
 ]
 
-// Stats grid — edit values here without touching the layout
 const STATS = [
-  { label: 'Years of practice', value: '5+',            signal: false },
-  { label: 'Products shipped',  value: '10+',           signal: false },
-  { label: 'Industries',        value: '4',             signal: false },
-  { label: 'Currently',         value: 'Open to roles', signal: true  },
+  { label: 'Years designing', value: '5+' },
+  { label: 'Products shipped', value: '10+' },
+  { label: 'Domains', value: '4' },
 ]
-
-// ── Section ───────────────────────────────────────────────────────────────────
 
 export function AboutSection() {
   return (
     <section id="about" className="bg-paper">
-      <div
-        className="max-w-[1280px] mx-auto px-6 md:px-20"
-        style={{ paddingTop: 'clamp(80px, 12vw, 192px)', paddingBottom: 'clamp(80px, 12vw, 192px)' }}
-      >
-        {/* Section label */}
-        <div className="ds-mono text-ink-60 text-[11px] uppercase tracking-[0.08em] mb-8">
-          02 / About
+      <div className="ds-container ds-section">
+        {/* Intro block — calm reading measure */}
+        <div className="max-w-[720px]" style={{ marginBottom: 'var(--space-64)' }}>
+          <CoordinateTick index="02" label="About" className="mb-8" />
+
+          <Reveal>
+            <h2 className="ds-h2 text-ink m-0" style={{ marginBottom: 'var(--space-24)' }}>
+              Five years at the seam of design and engineering.
+            </h2>
+          </Reveal>
+
+          <Reveal delay={60}>
+            <p className="ds-lead text-ink-60 m-0" style={{ marginBottom: 'var(--space-16)' }}>
+              I&apos;m VJ — product designer and design engineer.
+              I&apos;ve built design systems from zero, made agentic AI legible for
+              enterprise teams, and shipped at Microsoft and three startups.
+            </p>
+            <p className="ds-body text-ink-60 m-0">
+              I notice the hesitation before the click, the gap between the Figma file
+              and the repo, the moment a complex workflow stops making sense. That&apos;s
+              usually where I start.
+            </p>
+          </Reveal>
         </div>
 
-        {/* Opening statement */}
-        <h2
-          className="font-heading font-bold text-ink m-0 mb-16"
-          style={{ fontSize: 'clamp(32px, 5vw, 49px)', lineHeight: 1.1, letterSpacing: '-0.02em' }}
+        {/* Employers */}
+        <div
+          className="flex gap-4 flex-wrap md:flex-nowrap overflow-x-auto pb-1"
+          style={{ marginBottom: 'var(--space-40)' }}
         >
-          Design is the argument<br />
-          you make before you<br />
-          open your mouth.
-        </h2>
-
-        {/* ── Company chips row ── */}
-        {/* WorkChip with variant="active" highlights the current employer */}
-        <div className="flex gap-4 mb-10 flex-wrap md:flex-nowrap overflow-x-auto pb-1">
           {COMPANIES.map((c) => (
             <WorkChip key={c.name} name={c.name} size="md" />
           ))}
         </div>
 
-        {/* ── Stats grid ── */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 md:p-12 bg-paper-dark rounded-2xl mb-16">
-          {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col gap-2">
-              <div className="ds-mono text-ink-60 text-[11px] uppercase tracking-[0.06em]">
-                {s.label}
+        {/* Stats */}
+        <Reveal delay={80}>
+          <div
+            className="grid grid-cols-1 sm:grid-cols-3 gap-6 bg-paper-dark ds-radius-lg"
+            style={{ padding: 'var(--space-24) var(--space-40)', marginBottom: 'var(--space-64)' }}
+          >
+            {STATS.map((s) => (
+              <div key={s.label} className="flex flex-col gap-2">
+                <div className="ds-label">{s.label}</div>
+                <div className="ds-h3 text-ink">{s.value}</div>
               </div>
-              <div
-                className={`font-heading font-bold ${s.signal ? 'text-signal' : 'text-ink'}`}
-                style={{ fontSize: 'clamp(28px, 4vw, 39px)', lineHeight: 1.15, letterSpacing: '-0.015em' }}
-              >
-                {s.value}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* ── AI chat embed ── */}
-        {/* Full-width chatbot — answers questions about VJ as the user scrolls through About */}
-        <div className="bg-paper-dark rounded-2xl overflow-hidden" style={{ height: 560 }}>
-          {/* Header bar */}
-          <div className="flex justify-between items-center px-8 py-5 border-b border-ink-20">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-signal animate-pulse" />
-              <span className="font-body text-[14px] font-medium text-ink">Ask me anything</span>
-            </div>
-            <span className="ds-mono text-ink-60 text-[11px] tracking-[0.06em]">
-              AI-powered · responds as VJ
-            </span>
+            ))}
           </div>
+        </Reveal>
 
-          {/* Chat UI — height fills remaining space below the header bar */}
-          <div className="h-[491px]">
-            <ChatWindow className="border-0 rounded-none h-full" />
-          </div>
-        </div>
       </div>
     </section>
   )

@@ -2,9 +2,8 @@
 
 import { useState } from 'react'
 import { TestimonialCard, type TestimonialCardProps } from '@/components/ui/testimonial-card'
-
-// ── Testimonial data ───────────────────────────────────────────────────────────
-// Add, remove, or reorder entries here — the carousel adapts automatically.
+import { CoordinateTick } from '@/components/ui/coordinate-tick'
+import { Reveal } from '@/components/ui/reveal'
 
 const TESTIMONIALS: Omit<TestimonialCardProps, 'size'>[] = [
   {
@@ -24,60 +23,43 @@ const TESTIMONIALS: Omit<TestimonialCardProps, 'size'>[] = [
   },
 ]
 
-// ── Section ───────────────────────────────────────────────────────────────────
-
 export function TestimonialsSection() {
   const [active, setActive] = useState(0)
 
-  // Wrap-around navigation helpers
   const prev = () => setActive((a) => (a - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
   const next = () => setActive((a) => (a + 1) % TESTIMONIALS.length)
 
   return (
-    <section className="bg-paper-dark">
-      <div
-        className="max-w-[1280px] mx-auto px-6 md:px-20"
-        style={{ paddingTop: 'clamp(80px, 10vw, 160px)', paddingBottom: 'clamp(80px, 10vw, 160px)' }}
-      >
-        {/* Section label */}
-        <div className="ds-mono text-ink-60 text-[11px] uppercase tracking-[0.08em] mb-8">
-          05 / Testimonials
-        </div>
+    <section id="testimonials" className="bg-paper-dark">
+      <div className="ds-container ds-section">
+        <Reveal>
+          <CoordinateTick index="05" label="Testimonials" className="mb-8" />
+          <h2 className="ds-h2 text-ink m-0 mb-16">
+            What the work<br />
+            left behind.
+          </h2>
+        </Reveal>
 
-        <h2
-          className="font-heading font-bold text-ink m-0 mb-16"
-          style={{ fontSize: 'clamp(28px, 4vw, 49px)', lineHeight: 1.1, letterSpacing: '-0.02em' }}
-        >
-          What the work<br />
-          left behind.
-        </h2>
+        <Reveal delay={80}>
+          <TestimonialCard {...TESTIMONIALS[active]} size="md" />
+        </Reveal>
 
-        {/* Active testimonial — md size for the carousel card */}
-        <TestimonialCard
-          {...TESTIMONIALS[active]}
-          size="md"
-        />
-
-        {/* Carousel controls — prev arrow, dot indicators, next arrow */}
         <div className="flex items-center gap-6 mt-8">
-
-          {/* Previous button */}
           <button
             onClick={prev}
-            className="w-10 h-10 rounded-full border border-ink-20 flex items-center justify-center font-body text-ink hover:border-signal hover:text-signal transition-colors duration-150 bg-transparent cursor-pointer"
+            className="w-10 h-10 ds-radius-full border border-ink-20 flex items-center justify-center font-body text-ink hover:border-gold hover:text-gold transition-colors duration-150 bg-transparent cursor-pointer"
             aria-label="Previous testimonial"
           >
             ←
           </button>
 
-          {/* Dot indicators — active dot stretches wider to signal position */}
           <div className="flex gap-2">
             {TESTIMONIALS.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
-                className={`h-2 rounded-full border-none cursor-pointer transition-all duration-150 ${
-                  i === active ? 'bg-signal w-5' : 'bg-ink-20 w-2'
+                className={`h-2 ds-radius-full border-none cursor-pointer transition-all duration-150 ${
+                  i === active ? 'bg-moss w-5' : 'bg-ink-20 w-2'
                 }`}
                 aria-label={`Go to testimonial ${i + 1}`}
                 aria-current={i === active ? 'true' : undefined}
@@ -85,10 +67,9 @@ export function TestimonialsSection() {
             ))}
           </div>
 
-          {/* Next button */}
           <button
             onClick={next}
-            className="w-10 h-10 rounded-full border border-ink-20 flex items-center justify-center font-body text-ink hover:border-signal hover:text-signal transition-colors duration-150 bg-transparent cursor-pointer"
+            className="w-10 h-10 ds-radius-full border border-ink-20 flex items-center justify-center font-body text-ink hover:border-gold hover:text-gold transition-colors duration-150 bg-transparent cursor-pointer"
             aria-label="Next testimonial"
           >
             →

@@ -6,17 +6,14 @@ interface Props {
 
 export function ProjectCard({ card }: Props) {
   return (
-    <div className="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-4 space-y-3">
+    <div className="ds-radius-lg border border-ink-20 bg-paper p-4 space-y-3">
       <div className="space-y-1">
-        <p className="font-semibold text-neutral-800 dark:text-neutral-100">{card.title}</p>
-        <p className="text-sm text-neutral-600 dark:text-neutral-300">{card.description}</p>
+        <p className="font-medium text-ink">{card.title}</p>
+        <p className="text-sm text-ink-60">{card.description}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {card.tags.map((tag) => (
-          <span
-            key={tag}
-            className="px-2 py-0.5 text-xs rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400"
-          >
+          <span key={tag} className="ds-tag">
             {tag}
           </span>
         ))}
@@ -28,7 +25,7 @@ export function ProjectCard({ card }: Props) {
               href={card.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-blue-500 hover:underline"
+              className="text-sm text-moss hover:text-gold hover:underline transition-colors duration-150"
             >
               Live site ↗
             </a>
@@ -38,7 +35,7 @@ export function ProjectCard({ card }: Props) {
               href={card.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-blue-500 hover:underline"
+              className="text-sm text-moss hover:text-gold hover:underline transition-colors duration-150"
             >
               GitHub ↗
             </a>

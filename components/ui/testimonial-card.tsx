@@ -51,9 +51,9 @@ export function TestimonialCard({
 
   // Padding scales with size
   const pad =
-    size === 'sm' ? 'p-6' :
-    size === 'lg' ? 'p-12 md:p-16' :
-    'p-8 md:p-12'
+    size === 'sm' ? 'p-[var(--space-24)]' :
+    size === 'lg' ? 'p-[var(--space-40)]' :
+    'p-[var(--space-24)] md:p-[var(--space-40)]'
 
   // Opening quote mark scales with size
   const quoteSize =
@@ -74,12 +74,12 @@ export function TestimonialCard({
     ''
 
   return (
-    <div className={cn('bg-paper rounded-xl', pad, maxW, className)}>
+    <div className={cn('bg-paper ds-radius-lg', pad, maxW, className)}>
 
       {/* ── Opening quote glyph ── */}
       {/* Decorative — acts as a visual anchor for the testimonial block */}
       <div
-        className="font-heading text-signal leading-none select-none mb-6"
+        className="font-heading text-gold leading-none select-none mb-6"
         style={{ fontSize: quoteSize, lineHeight: 1 }}
         aria-hidden="true"
       >
@@ -87,10 +87,7 @@ export function TestimonialCard({
       </div>
 
       {/* ── Testimonial body ── */}
-      <p
-        className="font-body text-ink m-0 mb-8"
-        style={{ fontSize: textSize, lineHeight: 1.65 }}
-      >
+      <p className="ds-body text-ink m-0 mb-8" style={{ fontSize: textSize }}>
         {text}
       </p>
 
@@ -98,13 +95,13 @@ export function TestimonialCard({
       <div className="border-t border-ink-20 pt-6 flex items-center gap-4">
 
         {/* Avatar circle — initials only until a real photo is provided */}
-        <div className="w-10 h-10 rounded-full bg-paper-dark flex items-center justify-center font-heading text-[14px] font-bold text-ink-60 shrink-0">
+        <div className="w-10 h-10 ds-radius-full bg-paper-dark flex items-center justify-center font-heading ds-small font-medium text-ink-60 shrink-0">
           {initial}
         </div>
 
         <div>
-          <div className="font-body text-[15px] font-medium text-ink">{name}</div>
-          <div className="ds-mono text-ink-60 text-[12px] mt-0.5">{role}</div>
+          <div className="ds-body font-medium text-ink">{name}</div>
+          <div className="ds-label mt-1">{role}</div>
         </div>
       </div>
     </div>

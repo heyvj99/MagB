@@ -6,14 +6,14 @@ interface Props {
 
 export function CTACard({ card }: Props) {
   return (
-    <div className="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-4 space-y-3">
+    <div className="ds-radius-lg border border-ink-20 bg-paper p-4 space-y-3">
       <div className="space-y-1">
-        <p className="font-semibold text-neutral-800 dark:text-neutral-100">{card.heading}</p>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">{card.subtext}</p>
+        <p className="font-medium text-ink">{card.heading}</p>
+        <p className="text-sm text-ink-60">{card.subtext}</p>
       </div>
       <a
         href={`mailto:${card.email}`}
-        className="inline-block px-4 py-2 text-sm font-medium rounded-lg bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:opacity-80 transition-opacity"
+        className="inline-block px-4 py-2 ds-small font-medium ds-radius-full bg-ink text-paper hover:bg-gold transition-colors duration-150"
       >
         Send an email
       </a>
@@ -25,7 +25,7 @@ export function CTACard({ card }: Props) {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-blue-500 hover:underline"
+              className="text-sm text-moss hover:text-gold hover:underline transition-colors duration-150"
             >
               {link.label} ↗
             </a>

@@ -1,0 +1,158 @@
+/* ============================================================
+   Field Notes Design System — Motion & Signature Elements
+   Calm surface, systems underneath. Reveals settle; they never
+   bounce.
+
+   Sections:
+     1.  Section Reveal (scroll fade + upward drift)
+     2.  Hero Load-in (page-load stagger, above the fold)
+     3.  Fine Grid Texture (edge-scoped)
+     4.  Corner Brackets
+     5.  Grain Drift (prepared for future photography)
+   ============================================================ */
+
+
+/* ── 1. Section Reveal ──────────────────────────────────────── */
+/* Toggled by the useInView hook adding .is-in-view. The resting
+   (pre-toggle) state must never be the only way content becomes
+   visible — reduced-motion below guarantees a visible fallback. */
+
+.ds-reveal {
+  opacity:   0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-reveal) var(--ease-calm),
+              transform var(--dur-reveal) var(--ease-calm);
+}
+
+.ds-reveal.is-in-view {
+  opacity:   1;
+  transform: translateY(0);
+}
+
+
+/* ── 2. Hero Load-in ────────────────────────────────────────── */
+/* Above-the-fold stagger, plays once on load rather than on
+   scroll-into-view. */
+
+@keyframes ds-fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ds-hero-fade-up {
+  opacity:   0;
+  animation: ds-fade-in-up var(--dur-reveal) var(--ease-calm) both;
+}
+
+/* Scroll-cue pulse — ambient/infinite, needs an explicit
+   reduced-motion kill below (the global 0.01ms rule alone turns
+   an infinite loop into a repaint thrash, not a stop). */
+@keyframes ds-fade-in-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+.ds-hero-pulse {
+  animation: ds-fade-in-pulse 2s var(--ease-in-out) infinite;
+}
+
+
+/* ── 3. Fine Grid Texture ───────────────────────────────────── */
+/* 2–4% opacity column grid, visible only at container edges —
+   applied as a wrapper class, not a full-bleed background. */
+
+.ds-edge-grid {
+  position: relative;
+}
+
+.ds-edge-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-ink-blue) 0 1px,
+    transparent 1px 80px
+  );
+  opacity: 0.03;
+  mask-image: linear-gradient(to right, black, transparent 12%, transparent 88%, black);
+  -webkit-mask-image: linear-gradient(to right, black, transparent 12%, transparent 88%, black);
+}
+
+
+/* ── 4. Corner Brackets ─────────────────────────────────────── */
+/* Faint crop-mark brackets at all four corners of a content
+   block — eight stacked gradients (two line-segments per
+   corner), zero extra DOM nodes. */
+
+.ds-bracket-frame {
+  --bracket-size: 16px;
+  --bracket-color: var(--color-ink-blue);
+  --bracket-thickness: 1px;
+  position: relative;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(to right, var(--bracket-color) var(--bracket-thickness), transparent 0),
+    linear-gradient(to bottom, var(--bracket-color) var(--bracket-thickness), transparent 0),
+    linear-gradient(to left, var(--bracket-color) var(--bracket-thickness), transparent 0),
+    linear-gradient(to bottom, var(--bracket-color) var(--bracket-thickness), transparent 0),
+    linear-gradient(to right, var(--bracket-color) var(--bracket-thickness), transparent 0),
+    linear-gradient(to top, var(--bracket-color) var(--bracket-thickness), transparent 0),
+    linear-gradient(to left, var(--bracket-color) var(--bracket-thickness), transparent 0),
+    linear-gradient(to top, var(--bracket-color) var(--bracket-thickness), transparent 0);
+  background-size:
+    var(--bracket-size) var(--bracket-thickness),
+    var(--bracket-thickness) var(--bracket-size),
+    var(--bracket-size) var(--bracket-thickness),
+    var(--bracket-thickness) var(--bracket-size),
+    var(--bracket-size) var(--bracket-thickness),
+    var(--bracket-thickness) var(--bracket-size),
+    var(--bracket-size) var(--bracket-thickness),
+    var(--bracket-thickness) var(--bracket-size);
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom right, bottom right,
+    bottom left, bottom left;
+}
+
+
+/* ── 5. Grain Drift ─────────────────────────────────────────── */
+/* Near-imperceptible position/opacity drift for photo/grain
+   backgrounds. Defined now, applied once real photography
+   exists — see docs/design-theme.md. */
+
+@keyframes ds-grain-drift {
+  0%   { background-position: 0% 0%; opacity: 0.9; }
+  50%  { background-position: 1.5% 1%; opacity: 1; }
+  100% { background-position: 0% 0%; opacity: 0.9; }
+}
+
+.ds-grain-drift {
+  animation: ds-grain-drift 30s ease-in-out infinite;
+  will-change: background-position, opacity;
+}
+
+
+/* ── Reduced Motion ─────────────────────────────────────────── */
+/* The global rule in tokens.css zeroes durations, which is not
+   enough for `infinite` loops — it turns them into a
+   near-instant repaint thrash rather than stopping them. Any
+   ambient/looping animation added above must be explicitly
+   killed here too. */
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .ds-hero-fade-up {
+    opacity: 1;
+    animation: none;
+  }
+  .ds-hero-pulse,
+  .ds-grain-drift {
+    animation: none !important;
+  }
+}

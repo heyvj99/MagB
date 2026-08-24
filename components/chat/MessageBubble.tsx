@@ -62,7 +62,7 @@ function SuggestedQuestions({
         <button
           key={q}
           onClick={() => onSelect(q)}
-          className="px-3 py-1.5 text-xs rounded-full border border-ink-20 text-ink-60 hover:bg-paper-dark hover:text-ink transition-colors duration-150"
+          className="px-3 py-1.5 ds-xs ds-radius-full border border-ink-20 text-ink-60 hover:bg-paper-dark hover:text-ink transition-colors duration-150"
         >
           {q}
         </button>
@@ -98,7 +98,7 @@ export function MessageBubble({
   if (isUser) {
     return (
       <Message className="justify-end">
-        <MessageContent className="rounded-2xl rounded-br-sm bg-ink text-paper max-w-[80%] text-[14px]">
+        <MessageContent className="ds-radius-lg bg-ink text-paper max-w-[80%] ds-small">
           {text}
         </MessageContent>
       </Message>
@@ -112,7 +112,7 @@ export function MessageBubble({
       <Message className="items-start">
         {/* VJ avatar — fallback initials until a real photo is added */}
         <MessageAvatar src="" alt="VJ" fallback="VJ" className="bg-paper-dark text-ink-60 text-xs font-bold" />
-        <MessageContent className="rounded-2xl rounded-bl-sm bg-secondary italic text-[14px] text-muted-foreground">
+        <MessageContent className="ds-radius-lg bg-paper-dark italic ds-small text-ink-60">
           Working on your request...
         </MessageContent>
       </Message>
@@ -145,7 +145,7 @@ export function MessageBubble({
       <div className="max-w-[90%]">
         <MessageContent
           markdown
-          className="rounded-2xl rounded-bl-sm bg-secondary text-[14px] prose-sm"
+          className="ds-radius-lg bg-paper-dark ds-small prose-sm"
         >
           {parsed.text ?? ''}
         </MessageContent>

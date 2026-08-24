@@ -2,36 +2,37 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* ── MagB Design System ── */
+/* ── Field Notes Design System ── */
 @import "../styles/tokens.css";
+@import "../styles/motion.css";
 @import "../styles/surfaces.css";
 @import "../styles/typography.css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* ── shadcn token bridge — map MagB primaries to shadcn vars ── */
+/* ── shadcn token bridge — map Field Notes primaries to shadcn vars ── */
 /* This makes every shadcn component (Button, Dialog, Input…)    */
-/* automatically use the MagB palette.                           */
+/* automatically use the Field Notes palette.                   */
 :root {
-  --background:           #FFFFFB;   /* color-paper                */
-  --foreground:           #1D1D1B;   /* color-ink                  */
-  --card:                 #FFFFFB;   /* color-paper                */
-  --card-foreground:      #1D1D1B;
-  --popover:              #FFFFFB;
-  --popover-foreground:   #1D1D1B;
-  --primary:              #3778FF;   /* color-signal               */
-  --primary-foreground:   #FFFFFB;   /* color-paper on signal bg   */
-  --secondary:            #F5F5EF;   /* color-paper-dark           */
-  --secondary-foreground: #1D1D1B;
-  --muted:                #F5F5EF;   /* color-paper-dark           */
-  --muted-foreground:     #1D1D1B99; /* color-ink-60               */
-  --accent:               #3778FF1A; /* color-signal-10            */
-  --accent-foreground:    #3778FF;   /* color-signal               */
+  --background:           #FAF7F2;   /* color-paper                */
+  --foreground:           #2E2A26;   /* color-ink                  */
+  --card:                 #FAF7F2;   /* color-paper                */
+  --card-foreground:      #2E2A26;
+  --popover:              #FAF7F2;
+  --popover-foreground:   #2E2A26;
+  --primary:              #4A6350;   /* color-moss                 */
+  --primary-foreground:   #FAF7F2;   /* color-paper on moss bg     */
+  --secondary:            #F2EEE6;   /* color-paper-dark           */
+  --secondary-foreground: #2E2A26;
+  --muted:                #F2EEE6;   /* color-paper-dark           */
+  --muted-foreground:     #2E2A2699; /* color-ink-60               */
+  --accent:               #C9924D1A; /* color-gold-10              */
+  --accent-foreground:    #C9924D;   /* color-gold                 */
   --destructive:          oklch(0.577 0.245 27.325);
-  --border:               #1D1D1B33; /* color-ink-20               */
-  --input:                #1D1D1B33;
-  --ring:                 #3778FF;   /* color-signal               */
-  --radius:               0.75rem;   /* 12px — MagB --radius-md    */
+  --border:               #2E2A2633; /* color-ink-20               */
+  --input:                #2E2A2633;
+  --ring:                 #4A6350;   /* color-moss                 */
+  --radius:               0.75rem;   /* 12px — --radius-md         */
 
   /* Charts (unchanged) */
   --chart-1: oklch(0.87 0 0);
@@ -40,15 +41,15 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
 
-  /* Sidebar (unchanged) */
-  --sidebar:                    #F5F5EF;
-  --sidebar-foreground:         #1D1D1B;
-  --sidebar-primary:            #3778FF;
-  --sidebar-primary-foreground: #FFFFFB;
-  --sidebar-accent:             #3778FF1A;
-  --sidebar-accent-foreground:  #3778FF;
-  --sidebar-border:             #1D1D1B33;
-  --sidebar-ring:               #3778FF;
+  /* Sidebar */
+  --sidebar:                    #F2EEE6;
+  --sidebar-foreground:         #2E2A26;
+  --sidebar-primary:            #4A6350;
+  --sidebar-primary-foreground: #FAF7F2;
+  --sidebar-accent:             #C9924D1A;
+  --sidebar-accent-foreground:  #C9924D;
+  --sidebar-border:             #2E2A2633;
+  --sidebar-ring:               #4A6350;
 }
 
 /* ── Tailwind v4 @theme — expose MagB tokens as utilities ────── */
@@ -86,21 +87,26 @@
   --color-chart-4:                var(--chart-4);
   --color-chart-5:                var(--chart-5);
 
-  /* MagB color utilities — text-ink, bg-paper, text-signal, etc. */
-  --color-ink:         var(--color-ink);
-  --color-paper:       var(--color-paper);
-  --color-signal:      var(--color-signal);
-  --color-ink-60:      var(--color-ink-60);
-  --color-ink-20:      var(--color-ink-20);
-  --color-signal-10:   var(--color-signal-10);
-  --color-paper-dark:  var(--color-paper-dark);
+  /* Field Notes color utilities — text-ink, bg-paper, text-moss, etc. */
+  --color-ink:          var(--color-ink);
+  --color-paper:        var(--color-paper);
+  --color-moss:         var(--color-moss);
+  --color-gold:         var(--color-gold);
+  --color-ink-blue:     var(--color-ink-blue);
+  --color-ink-60:       var(--color-ink-60);
+  --color-ink-20:       var(--color-ink-20);
+  --color-moss-10:      var(--color-moss-10);
+  --color-gold-10:      var(--color-gold-10);
+  --color-ink-blue-10:  var(--color-ink-blue-10);
+  --color-paper-dark:   var(--color-paper-dark);
+  --color-ink-deep:     var(--color-ink-deep);
 
-  /* MagB font utilities — font-heading, font-body, font-mono */
-  --font-heading: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', sans-serif;
-  --font-body:    var(--font-dm-sans), 'DM Sans', sans-serif;
+  /* Field Notes font utilities — font-heading, font-body, font-mono */
+  --font-heading: var(--font-playfair-display), 'Playfair Display', serif;
+  --font-body:    var(--font-karla), 'Karla', sans-serif;
   --font-mono:    var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
 
-  /* MagB border-radius utilities — override shadcn's calc-based values */
+  /* Border-radius utilities — override shadcn's calc-based values */
   --radius-sm:   6px;
   --radius-md:   12px;
   --radius-lg:   20px;
@@ -108,7 +114,7 @@
   --radius-2xl:  48px;
   --radius-full: 9999px;
 
-  /* MagB shadow utilities */
+  /* Shadow utilities */
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);

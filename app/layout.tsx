@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, IBM_Plex_Mono, Plus_Jakarta_Sans, DM_Sans } from 'next/font/google'
+import { Geist, Geist_Mono, IBM_Plex_Mono, Karla, Playfair_Display } from 'next/font/google'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import './globals.css'
 
@@ -15,20 +15,20 @@ const geistMono = Geist_Mono({
 
 const ibmPlexMono = IBM_Plex_Mono({
   variable: '--font-ibm-plex-mono',
-  weight: ['400', '500', '600'],
+  weight: ['300'],
   subsets: ['latin'],
 })
 
-/* PixelGlass fonts */
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: '--font-plus-jakarta-sans',
-  weight: ['400', '500', '600', '700'],
+/* Field Notes fonts */
+const playfairDisplay = Playfair_Display({
+  variable: '--font-playfair-display',
+  weight: ['400', '500'],
   subsets: ['latin'],
 })
 
-const dmSans = DM_Sans({
-  variable: '--font-dm-sans',
-  weight: ['400', '500', '600'],
+const karla = Karla({
+  variable: '--font-karla',
+  weight: 'variable',
   subsets: ['latin'],
 })
 
@@ -46,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${ibmPlexMono.variable} ${plusJakartaSans.variable} ${dmSans.variable} h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} ${ibmPlexMono.variable} ${playfairDisplay.variable} ${karla.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
           <TooltipProvider>{children}</TooltipProvider>

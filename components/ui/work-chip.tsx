@@ -13,14 +13,14 @@ import { cn } from '@/lib/utils'
 //
 const workChipVariants = cva(
   // Base: shared pill structure — mono font, centered, bordered, no text-transform
-  'flex items-center justify-center ds-mono tracking-[0.06em] rounded-[var(--radius-md)] border shrink-0',
+  'flex items-center justify-center ds-mono font-light tracking-[0.06em] ds-radius-md border shrink-0',
   {
     variants: {
       variant: {
         // Neutral: muted text on slightly darker paper, subtle ink border
         default: 'bg-paper-dark border-ink-20 text-ink-60',
-        // Active: signal-blue tint bg + border, signal text — draws the eye
-        active: 'bg-signal-10 border-signal/30 text-signal',
+        // Active: moss tint bg + border, moss text — draws the eye (active/live state)
+        active: 'bg-moss-10 border-moss/30 text-moss',
       },
       size: {
         sm: 'h-9 min-w-[96px] px-3 text-[10px]',

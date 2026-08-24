@@ -1,6 +1,6 @@
 /* ============================================================
-   MagB Design System — Typography
-   Semantic type classes built on the Major Third scale.
+   Field Notes Design System — Typography
+   Semantic type classes built on a responsive scale.
 
    Usage: apply one class directly to the element.
    Color and margin are set at the component level.
@@ -18,9 +18,14 @@
      .ds-xs              Tags, timestamps, legal
      .ds-mono / code     Code, data labels, project IDs
      .ds-mono-lg         Numbered callouts, stat figures
+     .ds-label           Coordinate-tick / mono metadata labels
+     .ds-code-inline     Inline code span (markdown)
 
    Note: classes are prefixed with "ds-" to avoid collisions
    with Tailwind utilities and shadcn component styles.
+
+   Headline rule: sentence case only, never all-caps — this is
+   an authoring discipline, not something CSS can enforce.
    ============================================================ */
 
 
@@ -29,18 +34,20 @@
 .ds-display {
   font-family:    var(--font-heading);
   font-size:      var(--text-display);
-  font-weight:    var(--weight-extrabold);
+  font-weight:    var(--weight-regular);
   line-height:    var(--lh-display);
   letter-spacing: var(--ls-display);
 }
 
 
 /* ── Headings ───────────────────────────────────────────────── */
+/* Playfair Display headings never exceed --weight-medium (500) —
+   "avoid the heaviest weights". */
 
 h1, .ds-h1 {
   font-family:    var(--font-heading);
   font-size:      var(--text-h1);
-  font-weight:    var(--weight-bold);
+  font-weight:    var(--weight-medium);
   line-height:    var(--lh-h1);
   letter-spacing: var(--ls-h1);
 }
@@ -48,7 +55,7 @@ h1, .ds-h1 {
 h2, .ds-h2 {
   font-family:    var(--font-heading);
   font-size:      var(--text-h2);
-  font-weight:    var(--weight-bold);
+  font-weight:    var(--weight-medium);
   line-height:    var(--lh-h2);
   letter-spacing: var(--ls-h2);
 }
@@ -56,7 +63,7 @@ h2, .ds-h2 {
 h3, .ds-h3 {
   font-family:    var(--font-heading);
   font-size:      var(--text-h3);
-  font-weight:    var(--weight-semibold);
+  font-weight:    var(--weight-medium);
   line-height:    var(--lh-h3);
   letter-spacing: var(--ls-h3);
 }
@@ -64,7 +71,7 @@ h3, .ds-h3 {
 h4, .ds-h4 {
   font-family:    var(--font-heading);
   font-size:      var(--text-h4);
-  font-weight:    var(--weight-semibold);
+  font-weight:    var(--weight-medium);
   line-height:    var(--lh-h4);
   letter-spacing: var(--ls-h4);
 }
@@ -131,22 +138,46 @@ code, .ds-mono {
   letter-spacing: var(--ls-mono-lg);
 }
 
+/* Coordinate-tick / mono metadata label — case-study numbers,
+   dates, tags. IBM Plex Mono Light, uppercase, wide tracking,
+   muted ink-blue. Never more than a few words per instance. */
+.ds-label {
+  font-family:    var(--font-mono);
+  font-weight:    var(--weight-light);
+  font-size:      var(--text-xs);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color:          var(--color-ink-blue);
+}
+
+/* Inline code span (markdown) — distinct surface from paper so
+   it doesn't disappear against the page background. */
+.ds-code-inline {
+  font-family:    var(--font-mono);
+  font-size:      var(--text-mono);
+  background:     var(--color-ink-blue-10);
+  color:          var(--color-ink);
+  padding:        2px 6px;
+  border-radius:  var(--radius-sm);
+}
+
 
 /* ── Tags & Chips ───────────────────────────────────────────── */
-/* Reusable across all surfaces */
+/* Reusable across all surfaces. Ink-blue, not moss/gold — tags
+   are mono/label content, not an active or hover state. */
 
 .ds-tag {
   font-family:    var(--font-mono);
+  font-weight:    var(--weight-light);
   font-size:      var(--text-xs);
-  font-weight:    var(--weight-regular);
   line-height:    var(--lh-xs);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   padding:        4px 10px;
   border-radius:  var(--radius-sm);
   display:        inline-block;
-  background:     var(--color-signal-10);
-  color:          var(--color-signal);
+  background:     var(--color-ink-blue-10);
+  color:          var(--color-ink-blue);
 }
 
 .ds-tag-ink {

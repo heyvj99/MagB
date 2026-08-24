@@ -3,74 +3,59 @@ export function HeroSection() {
     <section
       id="hero"
       className="relative w-full min-h-screen overflow-hidden flex flex-col justify-end"
-      style={{ background: 'linear-gradient(135deg, #2a2a28 0%, var(--color-ink) 100%)' }}
+      style={{ background: 'linear-gradient(135deg, var(--color-ink-deep) 0%, var(--color-ink) 100%)' }}
     >
-      {/* Subtle gradient overlay at bottom */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(to top, rgba(29,29,27,0.5) 0%, transparent 50%)',
+            'linear-gradient(to top, rgba(46,42,38,0.5) 0%, transparent 50%)',
         }}
       />
 
-      {/* Content */}
-      <div className="relative z-10 px-8 pb-24 md:px-20 md:pb-36 max-w-[900px]">
-        <div
-          className="ds-mono text-paper/70 text-[11px] uppercase tracking-[0.08em] mb-5"
-          style={{ animation: 'fadeInUp 700ms var(--ease-out) 200ms both' }}
-        >
-          Design Engineer
-        </div>
-
-        <h1
-          className="font-heading font-extrabold text-paper m-0 mb-5"
-          style={{
-            fontSize: 'clamp(56px, 10vw, 96px)',
-            lineHeight: 1.0,
-            letterSpacing: '-0.03em',
-          }}
-        >
-          <span
-            className="block"
-            style={{ animation: 'fadeInUp 700ms var(--ease-out) 400ms both' }}
+      <div
+        className="ds-container relative z-10 w-full"
+        style={{ paddingBottom: 'var(--space-144)' }}
+      >
+        <div className="max-w-[720px]">
+          <div
+            className="ds-mono font-light text-paper/70 text-[11px] uppercase tracking-[0.08em] ds-hero-fade-up"
+            style={{ animationDelay: '200ms', marginBottom: 'var(--space-24)' }}
           >
-            Craft that
-          </span>
-          <span
-            className="block"
-            style={{ animation: 'fadeInUp 700ms var(--ease-out) 460ms both' }}
-          >
-            thinks.
-          </span>
-        </h1>
+            Product designer · design engineer
+          </div>
 
-        <div
-          className="ds-mono text-paper/70 text-[14px] tracking-[0.02em]"
-          style={{ animation: 'fadeInUp 700ms var(--ease-out) 600ms both' }}
-        >
-          Interface design &nbsp;×&nbsp; Engineering &nbsp;×&nbsp; AI systems
+          <h1 className="ds-display text-paper m-0" style={{ marginBottom: 'var(--space-24)' }}>
+            <span className="block ds-hero-fade-up" style={{ animationDelay: '400ms' }}>
+              The details are
+            </span>
+            <span className="block ds-hero-fade-up" style={{ animationDelay: '460ms' }}>
+              the design.
+            </span>
+          </h1>
+
+          <p
+            className="ds-lead text-paper/75 m-0 ds-hero-fade-up"
+            style={{ animationDelay: '520ms', marginBottom: 'var(--space-24)', maxWidth: '560px' }}
+          >
+            I design and build interfaces for AI-native products, design systems, and
+            data-heavy enterprise tools — from first token to production code.
+          </p>
+
+          <div
+            className="ds-mono font-light text-paper/60 text-[13px] tracking-[0.04em] ds-hero-fade-up"
+            style={{ animationDelay: '600ms' }}
+          >
+            MS HCI · ex-Microsoft
+          </div>
         </div>
       </div>
 
-      {/* Scroll cue */}
       <div
-        className="absolute bottom-10 right-8 md:right-20 ds-mono text-paper/60 text-[11px] tracking-[0.06em]"
-        style={{ animation: 'fadeInPulse 2s var(--ease-out) 1200ms infinite' }}
+        className="absolute bottom-10 right-6 md:right-20 ds-mono font-light text-paper/60 text-[11px] tracking-[0.06em] ds-hero-pulse"
       >
         scroll ↓
       </div>
-
-      <style>{`
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(28px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInPulse {
-          0%, 100% { opacity: 0.4; }
-          50%       { opacity: 0.85; }
-        }
-      `}</style>
     </section>
   )
 }

@@ -32,13 +32,7 @@ const INITIAL_COMPONENTS: Partial<Components> = {
 
     if (isInline) {
       return (
-        <span
-          className={cn(
-            "bg-primary-foreground rounded-sm px-1 font-mono text-sm",
-            className
-          )}
-          {...props}
-        >
+        <span className={cn("ds-code-inline", className)} {...props}>
           {children}
         </span>
       )

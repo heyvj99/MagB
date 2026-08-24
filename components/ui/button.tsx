@@ -13,9 +13,9 @@ import { cn } from '@/lib/utils'
 //   ├── destructive   Red — delete / irreversible actions
 //   └── link          Inline text link — underline on hover
 //
-//   MAGB PORTFOLIO VARIANTS (portfolio sections, CTAs, case study links)
-//   ├── magb-primary    Ink fill → signal blue on hover, pill shape
-//   ├── magb-secondary  Ink border → signal border+text on hover, pill shape
+//   PORTFOLIO VARIANTS (portfolio sections, CTAs, case study links)
+//   ├── magb-primary    Ink fill → gold on hover, pill shape
+//   ├── magb-secondary  Ink border → gold border+text on hover, pill shape
 //   └── magb-ghost      Text only, animated underline on hover, pill padding
 //
 //   SIZES
@@ -49,18 +49,18 @@ const buttonVariants = cva(
         // Pill shape (rounded-full overrides the base rounded-lg via tailwind-merge).
         // Active press scales down slightly for tactile feedback.
 
-        // Ink-filled, paper text → signal blue on hover
+        // Ink-filled, paper text → gold on hover
         'magb-primary':
-          'rounded-full bg-ink text-paper border-transparent hover:bg-signal active:scale-[0.97] active:translate-y-0',
+          'rounded-full bg-ink text-paper border-transparent hover:bg-gold active:scale-[0.97] active:translate-y-0',
 
-        // Transparent with ink border → signal border + text on hover
+        // Transparent with ink border → gold border + text on hover
         'magb-secondary':
-          'rounded-full bg-transparent text-ink border border-ink hover:border-signal hover:text-signal active:scale-[0.97] active:translate-y-0',
+          'rounded-full bg-transparent text-ink border border-ink hover:border-gold hover:text-gold active:scale-[0.97] active:translate-y-0',
 
         // Text only — animated underline via ::after pseudo-element via after: utilities
         // The underline grows from left on hover.
         'magb-ghost':
-          'rounded-full bg-transparent text-ink border-transparent relative after:absolute after:bottom-3 after:left-5 after:right-5 after:h-px after:bg-signal after:scale-x-0 after:origin-left after:transition-transform after:duration-150 hover:after:scale-x-100 active:scale-[0.97] active:translate-y-0',
+          'rounded-full bg-transparent text-ink border-transparent relative after:absolute after:bottom-3 after:left-5 after:right-5 after:h-px after:bg-gold after:scale-x-0 after:origin-left after:transition-transform after:duration-150 hover:after:scale-x-100 active:scale-[0.97] active:translate-y-0',
       },
 
       size: {

@@ -1,3 +1,5 @@
+> **Superseded** — see [`design-theme.md`](./design-theme.md) for the current "Field Notes" theme. Kept temporarily as a reference for the pre-migration MagB implementation; will be deleted once no MagB values remain in the codebase.
+
 # Design System Specification — MagB
 **Theme:** Magnificent Balance. Mastery without arrogance.
 

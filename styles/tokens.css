@@ -1,7 +1,8 @@
 /* ============================================================
-   MagB Design System — Tokens
-   Magnificent Balance. Mastery without arrogance.
-   Single source of truth for all CSS custom properties.
+   Field Notes Design System — Tokens
+   A calm systems-thinker who notices patterns the way water
+   shows ripples. Single source of truth for all CSS custom
+   properties.
 
    Sections:
      1.  Color System
@@ -17,20 +18,27 @@
 /* ── 1. Color System ────────────────────────────────────────── */
 
 :root {
-  /* Base Palette — three primaries */
-  --color-ink:    #1D1D1B;        /* Primary text, headings, strong UI       */
-  --color-paper:  #FFFFFB;        /* Page background, card surfaces           */
-  --color-signal: #3778FF;        /* Accent, CTAs, highlights                 */
+  /* Base Palette */
+  --color-paper: #FAF7F2;         /* Warm off-white — page background, never stark white */
+  --color-ink:   #2E2A26;         /* Soft charcoal-brown — primary text, never pure black */
+
+  /* Accents — each has one job, don't interchange them */
+  --color-moss:     #4A6350;      /* Primary accent — systems/growth/calm, active states, key node color */
+  --color-gold:     #C9924D;      /* Secondary "joy" accent — hover states, one highlight per section. Sparingly. */
+  --color-ink-blue: #3A4A55;      /* Structural accent — mono labels + constellation lines ONLY */
 
   /* Ink Transparency Variants */
-  --color-ink-60: #1D1D1B99;      /* Secondary text, captions, meta (60%)    */
-  --color-ink-20: #1D1D1B33;      /* Dividers, borders, placeholders (20%)   */
+  --color-ink-60: #2E2A2699;      /* Secondary text, captions, meta (60%)     */
+  --color-ink-20: #2E2A2633;      /* Dividers, borders, placeholders (20%)    */
 
-  /* Signal Variants */
-  --color-signal-10: #3778FF1A;   /* Subtle accent backgrounds, tag fills     */
+  /* Accent Transparency Variants — subtle fills */
+  --color-moss-10:     #4A63501A;
+  --color-gold-10:     #C9924D1A;
+  --color-ink-blue-10: #3A4A551A;
 
   /* Surface Variants */
-  --color-paper-dark: #F5F5EF;    /* Alternate sections, card depth           */
+  --color-paper-dark: #F2EEE6;    /* Alternate sections, card depth — warm step off paper */
+  --color-ink-deep:   #221F1B;    /* Deeper shadow tone for dark gradients (hero, cinematic cards) */
 }
 
 
@@ -38,37 +46,34 @@
 
 :root {
   /* Font Families */
-  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body:    'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:    'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono:    'IBM Plex Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
 
-  /* Type Scale — Major Third (×1.250) based on 16px */
+  /* Type Scale — responsive, viewport-aware */
 
   /* Display & Headings */
-  --text-display: 5.96rem;        /* ~95px  Hero headlines, single-word impact */
-  --text-h1:      3.815rem;       /* ~61px  Page-level titles                  */
-  --text-h2:      3.052rem;       /* ~49px  Section headings                   */
-  --text-h3:      2.441rem;       /* ~39px  Sub-section headings               */
-  --text-h4:      1.953rem;       /* ~31px  Card titles, callouts              */
-  --text-h5:      1.563rem;       /* ~25px  Labels with hierarchy              */
+  --text-display: clamp(3rem, 8vw, 6rem);         /* 48–96px  Hero headlines, single-word impact */
+  --text-h1:      clamp(2.25rem, 6vw, 4.5rem);    /* 36–72px  Page-level titles / footer CTA      */
+  --text-h2:      clamp(1.75rem, 4.5vw, 3.052rem);/* 28–49px  Section headings                    */
+  --text-h3:      clamp(1.5rem, 3vw, 2.441rem);   /* 24–39px  Sub-section headings                */
+  --text-h4:      clamp(1.375rem, 2vw, 1.953rem); /* 22–31px  Card titles, callouts                */
+  --text-h5:      1.563rem;                        /* ~25px    Labels with hierarchy                */
 
   /* Body */
   --text-large:   1.25rem;        /* 20px   Lead paragraphs, intro copy        */
   --text-body:    1rem;           /* 16px   Body text default                  */
   --text-small:   0.875rem;       /* 14px   Captions, meta, supporting labels  */
-  --text-xs:      0.75rem;        /* 12px   Tags, timestamps, legal            */
+  --text-xs:      0.75rem;        /* 12px   Tags, timestamps, legal, mono labels */
 
   /* Monospace */
   --text-mono:    0.875rem;       /* 14px   Code, data labels, project IDs     */
   --text-mono-lg: 1rem;           /* 16px   Numbered callouts, stat figures    */
 
-  /* Font Weights */
-  --weight-light:     300;
-  --weight-regular:   400;
-  --weight-medium:    500;
-  --weight-semibold:  600;
-  --weight-bold:      700;
-  --weight-extrabold: 800;
+  /* Font Weights — Playfair Display headings must never exceed 500 ("avoid the heaviest weights") */
+  --weight-light:   300;
+  --weight-regular: 400;
+  --weight-medium:  500;
 
   /* Line Heights */
   --lh-display:  1.0;
@@ -84,36 +89,35 @@
   --lh-mono:     1.6;
   --lh-mono-lg:  1.5;
 
-  /* Letter Spacing */
-  --ls-display: -0.03em;
-  --ls-h1:      -0.025em;
-  --ls-h2:      -0.02em;
-  --ls-h3:      -0.015em;
-  --ls-h4:      -0.01em;
+  /* Letter Spacing — generous at display size, tapering to neutral at smaller headings */
+  --ls-display:  0.01em;
+  --ls-h1:       0.006em;
+  --ls-h2:       0.003em;
+  --ls-h3:       0em;
+  --ls-h4:       0em;
   --ls-h5:       0em;
   --ls-normal:   0em;
   --ls-small:    0.01em;
   --ls-xs:       0.04em;
   --ls-mono:     0em;
-  --ls-mono-lg: -0.01em;
+  --ls-mono-lg:  0em;
+  --ls-label:    0.06em;          /* Coordinate-tick / mono-label tracking (0.05–0.08em band) */
 }
 
 
-/* ── 3. Spacing (8px base, geometric) ──────────────────────── */
+/* ── 3. Spacing (8px base unit) ─────────────────────────────── */
 
 :root {
-  --space-1:   4px;
-  --space-2:   8px;
-  --space-3:   12px;
-  --space-4:   16px;
-  --space-5:   24px;
-  --space-6:   32px;
-  --space-7:   48px;
-  --space-8:   64px;
-  --space-9:   96px;
-  --space-10:  128px;
-  --space-11:  192px;
-  --space-12:  256px;
+  --space-4:   4px;    /* micro — system-label cluster tight spacing */
+  --space-8:   8px;    /* micro — base unit */
+  --space-16:  16px;
+  --space-24:  24px;
+  --space-40:  40px;
+  --space-64:  64px;
+  --space-96:  96px;   /* macro — start of generous section rhythm  */
+  --space-144: 144px;  /* macro — top of section rhythm band        */
+
+  --max-content-width: 720px; /* calm reading measure for prose */
 }
 
 
@@ -133,9 +137,9 @@
 
 :root {
   --shadow-0:  none;
-  --shadow-sm: 0 2px 8px rgba(29, 29, 27, 0.06);
-  --shadow-md: 0 4px 24px rgba(29, 29, 27, 0.08);
-  --shadow-lg: 0 12px 48px rgba(29, 29, 27, 0.12);
+  --shadow-sm: 0 2px 8px rgba(46, 42, 38, 0.06);
+  --shadow-md: 0 4px 24px rgba(46, 42, 38, 0.08);
+  --shadow-lg: 0 12px 48px rgba(46, 42, 38, 0.12);
 }
 
 
@@ -143,17 +147,21 @@
 
 :root {
   /* Easing Curves */
-  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);        /* Primary — confident deceleration   */
-  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);        /* Entry — elements arriving          */
-  --ease-in:     cubic-bezier(0.55, 0, 1, 0.45);        /* Exit — elements leaving            */
-  --ease-snap:   cubic-bezier(0.25, 0.46, 0.45, 0.94);  /* Micro — fast UI responses          */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);        /* Confident deceleration              */
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);        /* Entry — elements arriving           */
+  --ease-in:     cubic-bezier(0.55, 0, 1, 0.45);        /* Exit — elements leaving             */
+  --ease-snap:   cubic-bezier(0.25, 0.46, 0.45, 0.94);  /* Micro — fast UI responses           */
+  --ease-calm:   cubic-bezier(0.25, 0.8, 0.4, 1);       /* Section reveals — settling, not bouncing */
 
   /* Duration Scale */
   --dur-instant:   80ms;    /* Press feedback, icon swap               */
-  --dur-fast:      150ms;   /* Hover color transitions, focus rings    */
+  --dur-hover:     200ms;   /* Gold accent fade-in on hover             */
+  --dur-fast:      150ms;   /* Micro color transitions, focus rings    */
   --dur-normal:    250ms;   /* Button states, card hovers, nav links   */
   --dur-medium:    350ms;   /* Panel slides, accordion open/close      */
-  --dur-slow:      500ms;   /* Page section reveals, modal entry       */
+  --dur-reveal:    400ms;   /* Section reveal — fade + upward drift    */
+  --dur-draw:      500ms;   /* Constellation line draw-in              */
+  --dur-slow:      500ms;   /* Modal entry                              */
   --dur-cinematic: 700ms;   /* Hero entrance, full-page transitions    */
 }
 

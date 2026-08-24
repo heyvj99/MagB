@@ -1,48 +1,48 @@
 import { CaseStudyCard, type CaseStudyCardProps } from '@/components/ui/case-study-card'
-
-// ── Case study data ───────────────────────────────────────────────────────────
-// Each entry is typed as CaseStudyCardProps.
-// variant controls the layout — see CaseStudyCard for full variant docs.
+import { CoordinateTick } from '@/components/ui/coordinate-tick'
+import { Reveal } from '@/components/ui/reveal'
 
 const CASES: CaseStudyCardProps[] = [
   {
-    // 01 — Featured: hero card, full-width horizontal with stats grid
     variant: 'featured',
-    meta: 'Founding Design · 2024–2025',
-    title: 'Building the design system from zero for an interactive learning platform',
+    meta: 'Agentic AI Design · 2024–2025',
+    tags: ['CommerceIQ', 'B2B Ecommerce', 'Agentic AI Design'],
+    title: 'Designed Agentic AI workflow for business alerts and insights',
     description:
-      'Led end-to-end design system creation at Moraa — from token architecture and Figma component library to coded React primitives — enabling a small team to ship fast without losing craft.',
+      'Reimagined how ecommerce brands manage day-to-day business across retailers.',
     stats: [
-      { value: '100+', label: 'Figma components' },
-      { value: '6 mo',  label: 'System built' },
+      { value: '$1M+', label: 'ARR saved from churn' },
+      { value: '#1', label: 'Daily action tool for top accounts' },
     ],
-    imagePlaceholder: '[ IMAGE: case-01 / 3:2 ]',
+    imagePlaceholder: '[ IMAGE: CASE-01 / 3:2 ]',
     imageAspect: '3/2',
+    linkLabel: 'Read Case Study ↗',
   },
   {
-    // 02 — Standard: top-image grid card
     variant: 'standard',
-    meta: 'AI Product Design · 2024',
-    title: 'A coherent UX model for agentic AI supply chain workflows',
+    meta: 'Product Design · 2024',
+    tags: ['Moraa', 'Consumer Tech', 'Product Design'],
+    title: 'Crafted 0 → 1 UX for course planning experience',
     description:
-      'At Flexify.AI, complex multi-step workflows had no consistent interaction model. I designed the foundational UX patterns that made AI actions legible and trustworthy.',
-    stats: [{ value: '+30%', label: 'Beta engagement · seed round secured' }],
-    imagePlaceholder: '[ IMAGE: case-02 / 4:3 ]',
+      'Designing key workflow to support product expansion and address usability issues.',
+    stats: [{ value: '$60K', label: 'First revenue · successful pilot' }],
+    imagePlaceholder: '[ IMAGE: CASE-02 / 4:3 ]',
     imageAspect: '4/3',
+    linkLabel: 'Read Case Study ↗',
   },
   {
-    // 03 — Standard: top-image grid card (paired with 02 in a 2-col grid)
     variant: 'standard',
     meta: 'AI Interaction Design · 2023',
-    title: "Designing for an enterprise search AI that users couldn't trust",
+    tags: ['Tiyaro', 'B2B SaaS', 'Conversational AI'],
+    title: 'Designed conversational UI for enterprise data search',
     description:
-      "At Tiyaro, explainability was missing from an otherwise powerful ML search product. I designed interaction patterns that made the model's reasoning visible and approachable.",
-    stats: [{ value: 'Improved adoption', label: 'Explainable AI patterns rolled out to enterprise clients' }],
-    imagePlaceholder: '[ IMAGE: case-03 / 4:3 ]',
+      'Designed an AI-driven conversational search app for enterprises. Solo designer in a 7 member early stage startup.',
+    stats: [{ value: 'Fortune 100', label: 'Customer landed' }],
+    imagePlaceholder: '[ IMAGE: CASE-03 / 4:3 ]',
     imageAspect: '4/3',
+    linkLabel: 'Read Case Study ↗',
   },
   {
-    // 04 — Reversed: content+quote left, image right
     variant: 'reversed',
     meta: 'Software Engineering · 2020–2022',
     quote: 'The clearest visualisation of collaboration data our B2B clients had ever seen.',
@@ -54,7 +54,6 @@ const CASES: CaseStudyCardProps[] = [
     imageAspect: '4/5',
   },
   {
-    // 05 — Cinematic: dark full-bleed, thesis/research spotlight
     variant: 'cinematic',
     meta: 'HCI Research · 2022–2024',
     title: 'The thesis\nthat asked\nthe right question.',
@@ -65,55 +64,42 @@ const CASES: CaseStudyCardProps[] = [
   },
 ]
 
-// ── Section ───────────────────────────────────────────────────────────────────
-
 export function CaseStudiesSection() {
   return (
     <section id="work" className="bg-paper">
-      {/* Section header */}
-      <div
-        className="max-w-[1280px] mx-auto px-6 md:px-20"
-        style={{ paddingTop: 'clamp(80px, 12vw, 192px)' }}
-      >
-        <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-20">
-          <div>
-            <div className="ds-mono text-ink-60 text-[11px] uppercase tracking-[0.08em] mb-6">
-              04 / Case Studies
+      <div className="ds-container" style={{ paddingTop: 'var(--space-96)' }}>
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-16">
+            <div>
+              <CoordinateTick index="04" label="Case Studies" className="mb-6" />
+              <h2 className="ds-h2 text-ink m-0">
+                Work that<br />
+                earned its place.
+              </h2>
             </div>
-            <h2
-              className="font-heading font-bold text-ink m-0"
-              style={{ fontSize: 'clamp(28px, 4vw, 49px)', lineHeight: 1.1, letterSpacing: '-0.02em' }}
-            >
-              Work that<br />
-              earned its place.
-            </h2>
+            <p className="ds-lead text-ink-60 max-w-[380px] m-0">
+              Four projects. Each one a hard problem, a sharp point of view, and a result that changed something.
+            </p>
           </div>
-          <p className="font-body text-ink-60 text-[16px] leading-[1.65] max-w-[380px] m-0">
-            Four projects. Each one a hard problem, a sharp point of view, and a result that changed something.
-          </p>
-        </div>
+        </Reveal>
       </div>
 
-      {/* ── 01 Featured card — full width ── */}
-      <div className="max-w-[1280px] mx-auto px-6 md:px-20 mb-8">
-        <CaseStudyCard {...CASES[0]} />
+      <div className="ds-container mb-6">
+        <Reveal><CaseStudyCard {...CASES[0]} /></Reveal>
       </div>
 
-      {/* ── 02 & 03 Standard cards — 2-column grid ── */}
-      <div className="max-w-[1280px] mx-auto px-6 md:px-20 mb-8">
+      <div className="ds-container mb-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <CaseStudyCard {...CASES[1]} />
-          <CaseStudyCard {...CASES[2]} />
+          <Reveal className="h-full"><CaseStudyCard {...CASES[1]} /></Reveal>
+          <Reveal delay={80} className="h-full"><CaseStudyCard {...CASES[2]} /></Reveal>
         </div>
       </div>
 
-      {/* ── 04 Reversed card — full width ── */}
-      <div className="max-w-[1280px] mx-auto px-6 md:px-20 mb-8">
-        <CaseStudyCard {...CASES[3]} />
+      <div className="ds-container mb-6">
+        <Reveal><CaseStudyCard {...CASES[3]} /></Reveal>
       </div>
 
-      {/* ── 05 Cinematic — full bleed, no container padding ── */}
-      <CaseStudyCard {...CASES[4]} className="mt-2" />
+      <Reveal><CaseStudyCard {...CASES[4]} /></Reveal>
     </section>
   )
 }

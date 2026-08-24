@@ -8,14 +8,13 @@ import { cn } from '@/lib/utils'
 //   lg   Featured — full-width spotlight with stronger hover lift
 //
 const playgroundCardVariants = cva(
-  // Base: shared structure, white surface, large radius, smooth transitions
-  'bg-paper rounded-[var(--radius-xl)] overflow-hidden group transition-all duration-250',
+  'bg-paper ds-radius-lg overflow-hidden group transition-all duration-250',
   {
     variants: {
       size: {
         sm: '',
-        md: 'hover:-translate-y-1.5 hover:shadow-md',
-        lg: 'hover:-translate-y-2 hover:shadow-lg',
+        md: 'hover:-translate-y-1 hover:shadow-md',
+        lg: 'hover:-translate-y-1 hover:shadow-md',
       },
     },
     defaultVariants: { size: 'md' },
@@ -26,7 +25,7 @@ const playgroundCardVariants = cva(
 
 export interface PlaygroundCardProps
   extends VariantProps<typeof playgroundCardVariants> {
-  /** Mono label rendered as a signal-tinted chip above the title */
+  /** Mono label rendered as a chip above the title */
   tag: string
   title: string
   description: string
@@ -56,22 +55,20 @@ export function PlaygroundCard({
 }: PlaygroundCardProps) {
   // Content padding scales with card size
   const contentPad =
-    size === 'sm' ? 'p-5' : size === 'lg' ? 'p-10 md:p-12' : 'p-7 md:p-8'
+    size === 'sm' ? 'p-[var(--space-16)]' :
+    size === 'lg' ? 'p-[var(--space-40)]' :
+    'p-[var(--space-24)]'
 
-  // Title font size scales with card size
-  const titleSize =
-    size === 'sm'
-      ? '15px'
-      : size === 'lg'
-        ? 'clamp(20px, 2.5vw, 28px)'
-        : 'clamp(18px, 2vw, 22px)'
+  // Title tier scales with card size — maps onto the semantic type classes
+  const titleClass = size === 'lg' ? 'ds-h3' : 'ds-h4'
 
   return (
     <div className={cn(playgroundCardVariants({ size }), className)}>
 
       {/* ── Image area — fixed 16:9 aspect ratio ── */}
+      {/* On dark ink bg: paper-toned mono, not .ds-label's ink-blue (too low-contrast here) */}
       <div
-        className="w-full bg-ink flex items-center justify-center ds-mono text-ink-60 text-[11px] uppercase tracking-[0.08em]"
+        className="w-full bg-ink flex items-center justify-center ds-mono font-light text-paper/60 text-[11px] uppercase tracking-[0.08em]"
         style={{ aspectRatio: '16/9' }}
       >
         {imageSlot ?? '[ IMAGE: 16:9 ]'}
@@ -84,22 +81,19 @@ export function PlaygroundCard({
         <div className="ds-tag mb-4">{tag}</div>
 
         {/* Title */}
-        <h3
-          className="font-heading font-semibold text-ink m-0 mb-3"
-          style={{ fontSize: titleSize, lineHeight: 1.2, letterSpacing: '-0.01em' }}
-        >
+        <h3 className={cn(titleClass, 'text-ink m-0 mb-3')}>
           {title}
         </h3>
 
         {/* Description */}
-        <p className="font-body text-ink-60 text-[14px] leading-[1.65] m-0 mb-6">
+        <p className="ds-body text-ink-60 m-0 mb-6">
           {description}
         </p>
 
-        {/* CTA link */}
+        {/* CTA link — moss at rest, gold on hover */}
         <a
           href={link}
-          className="font-body text-[14px] font-medium text-signal no-underline hover:opacity-70 transition-opacity duration-150"
+          className="ds-small font-medium text-moss no-underline hover:text-gold transition-colors duration-150"
         >
           {linkLabel}
         </a>
